@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Palette bleu tech : fond marine, accents cyan / bleu électrique */
+:root {
+  --background: #030712;
+  --background-muted: #0c1525;
+  --foreground: #eef6ff;
+  --muted: #8da4c1;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-foreground: #020617;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-muted: var(--background-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
+  --shadow-glow: 0 0 48px -12px rgba(56, 189, 248, 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: radial-gradient(
+      ellipse 120% 80% at 50% -40%,
+      rgba(37, 99, 235, 0.14),
+      transparent 55%
+    );
+  }
+}
+
+.bg-hero-radial {
+  background: radial-gradient(
+    ellipse 85% 65% at 50% -25%,
+    rgba(56, 189, 248, 0.14),
+    transparent 58%
+  );
+}
+
+.bg-tech-grid {
+  background-image: linear-gradient(
+      rgba(56, 189, 248, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(
+    ellipse 70% 70% at 50% 30%,
+    black 20%,
+    transparent 75%
+  );
+}
+
+.text-gradient {
+  background: linear-gradient(
+    135deg,
+    #e0f2fe 0%,
+    #38bdf8 45%,
+    #2563eb 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
